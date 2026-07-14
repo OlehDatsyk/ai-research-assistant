@@ -4,10 +4,10 @@ A production-grade AI Research Assistant built with **FastAPI**, **LangChain**,
 **LangGraph**, and the **OpenAI Responses API**. It researches topics using a
 tool-calling agent workflow, remembers conversation history in SQLite,
 and produces structured, exportable Markdown research reports with
-citations — all through a clean, responsive, dark-mode-capable web UI.
+citations - all through a clean, responsive, dark-mode-capable web UI.
 
 ```
-User Question → Planning → Tool Selection → Tool Execution → Reasoning → Final Answer
+User Question -> Planning -> Tool Selection -> Tool Execution -> Reasoning -> Final Answer
 ```
 
 ---
@@ -46,8 +46,8 @@ User Question → Planning → Tool Selection → Tool Execution → Reasoning �
 
 [LangChain](https://python.langchain.com/) is a framework for building
 applications powered by large language models (LLMs). It standardizes
-common building blocks — prompt templates, chat models, output parsers,
-memory, tools, and agents — behind consistent interfaces, and provides
+common building blocks - prompt templates, chat models, output parsers,
+memory, tools, and agents - behind consistent interfaces, and provides
 the **LangChain Expression Language (LCEL)**, which lets you compose
 those building blocks with the `|` (pipe) operator, similar to Unix
 pipes. This project uses LangChain for prompt management, the tool belt,
@@ -55,7 +55,7 @@ the conversational agent, and structured output parsing.
 
 ### What are Chains
 
-A **chain** is a sequence of composable steps — most simply, a prompt
+A **chain** is a sequence of composable steps - most simply, a prompt
 template piped into a chat model:
 
 ```python
@@ -81,7 +81,7 @@ project has two agents:
   `create_tool_calling_agent` + `AgentExecutor`.
 - A **research agent workflow** (`services/agent.py::build_research_graph`)
   built with **LangGraph**, implementing the explicit
-  Planning → Tool Selection → Tool Execution → Reasoning → Final Answer
+  Planning -> Tool Selection -> Tool Execution -> Reasoning -> Final Answer
   pipeline as a graph of discrete, inspectable nodes.
 
 ### What is Memory
@@ -115,7 +115,7 @@ knowledge. This project implements six tools in
 
 All prompts are centralized in
 [`services/prompt_templates.py`](services/prompt_templates.py) as
-LangChain `ChatPromptTemplate` objects — separate from business logic, so
+LangChain `ChatPromptTemplate` objects - separate from business logic, so
 they're easy to review, test, and iterate on independently. Templates
 exist for: the chat agent system prompt, research planning, the
 per-sub-question research agent, final report generation (structured
@@ -139,16 +139,16 @@ Browser (templates/ + static/js/app.js)
    ▼
 FastAPI routers (routers/*.py)
    │
-   ├── routers/chat.py     → services/agent.py (chat agent + memory)
-   ├── routers/research.py → services/research_service.py
-   │                              → services/agent.py (LangGraph)
-   │                              → services/report_generator.py
-   ├── routers/reports.py  → services/research_service.py
-   ├── routers/memory.py   → services/memory.py
-   └── routers/health.py   → config.py
+   ├── routers/chat.py     -> services/agent.py (chat agent + memory)
+   ├── routers/research.py -> services/research_service.py
+   │                              -> services/agent.py (LangGraph)
+   │                              -> services/report_generator.py
+   ├── routers/reports.py  -> services/research_service.py
+   ├── routers/memory.py   -> services/memory.py
+   └── routers/health.py   -> config.py
    │
    ▼
-database.py (SQLite) ← models.py (row dataclasses)
+database.py (SQLite) <- models.py (row dataclasses)
 ```
 
 ---
@@ -179,7 +179,7 @@ ai-research-assistant/
 │   ├── memory.py                # SQLite-backed chat memory
 │   ├── toolbox.py               # 6 LangChain tools
 │   ├── prompt_templates.py      # All prompts
-│   └── report_generator.py      # Structured output → Markdown
+│   └── report_generator.py      # Structured output -> Markdown
 ├── templates/
 │   ├── index.html              # Chat + Research workspace
 │   ├── dashboard.html          # History & reports dashboard
@@ -222,10 +222,10 @@ cd ai-research-assistant
    ```
 
 2. Install the **Python** extension (`ms-python.python`) if you don't
-   already have it — VS Code will prompt you when you open a `.py` file.
+   already have it - VS Code will prompt you when you open a `.py` file.
 
-3. Select the interpreter: `Cmd/Ctrl+Shift+P` → **Python: Select
-   Interpreter** → choose the `.venv` you create below.
+3. Select the interpreter: `Cmd/Ctrl+Shift+P` -> **Python: Select
+   Interpreter** -> choose the `.venv` you create below.
 
 4. (Optional) Create `.vscode/launch.json` for one-click debugging:
 
@@ -274,13 +274,13 @@ Always use a virtual environment to isolate dependencies:
 # Create
 python3 -m venv .venv
 
-# Activate — macOS/Linux
+# Activate - macOS/Linux
 source .venv/bin/activate
 
-# Activate — Windows (PowerShell)
+# Activate - Windows (PowerShell)
 .venv\Scripts\Activate.ps1
 
-# Activate — Windows (cmd.exe)
+# Activate - Windows (cmd.exe)
 .venv\Scripts\activate.bat
 ```
 
@@ -322,8 +322,8 @@ Key packages: `fastapi`, `uvicorn`, `langchain`, `langchain-openai`,
    [SerpAPI](https://serpapi.com/) key and want higher-quality web
    search results than the built-in DuckDuckGo fallback.
 
-4. Review other settings in `.env` — model name, temperature, agent
-   iteration limits, CORS origins, etc. — and adjust as needed. See
+4. Review other settings in `.env` - model name, temperature, agent
+   iteration limits, CORS origins, etc. - and adjust as needed. See
    `config.py` for the full list and defaults.
 
 > **Never commit your `.env` file.** It's already excluded via
@@ -347,15 +347,15 @@ python main.py
 
 The app starts at **http://localhost:8000**:
 
-- `/` — chat + research workspace
-- `/dashboard` — conversation history and report browser
-- `/reports/{id}` — a single rendered report with export buttons
-- `/docs` — interactive Swagger UI
-- `/redoc` — ReDoc API reference
-- `/api/health` — health check
+- `/` - chat + research workspace
+- `/dashboard` - conversation history and report browser
+- `/reports/{id}` - a single rendered report with export buttons
+- `/docs` - interactive Swagger UI
+- `/redoc` - ReDoc API reference
+- `/api/health` - health check
 
 On first run, `main.py`'s startup hook calls `database.init_db()`, which
-creates `data/app.db` and all required tables automatically — no manual
+creates `data/app.db` and all required tables automatically - no manual
 migration step needed.
 
 ---
@@ -372,7 +372,7 @@ http://localhost:8000/docs
 
 From there you can expand any endpoint (e.g. `POST /api/research`),
 click **Try it out**, fill in a JSON body, and execute requests directly
-from the browser — useful for testing the agent workflow without
+from the browser - useful for testing the agent workflow without
 building UI first. A machine-readable OpenAPI schema is also available
 at `/openapi.json`, and a static-friendly reference UI at `/redoc`.
 
@@ -468,7 +468,7 @@ cohesive narrative, including context, trends, and nuance.
 - Actionable next steps or considerations
 
 ## Sources
-- [Source title](https://example.com/source) — short note on relevance
+- [Source title](https://example.com/source) - short note on relevance
 ```
 
 The same structured data backs the rendered `/reports/{id}` page (with
@@ -484,9 +484,9 @@ dark mode and syntax-aware Markdown rendering) and the `.md` / `.txt` /
 | `OPENAI_API_KEY is not set` warning at startup | Copy `.env.example` to `.env` and set a real key |
 | `401 Unauthorized` from chat/research endpoints | Invalid or expired OpenAI API key |
 | `ModuleNotFoundError` on startup | Virtual environment not activated, or `pip install -r requirements.txt` not run |
-| Research jobs stay `"pending"` forever | Check server logs — the background task likely raised an exception (often a missing/invalid API key) |
+| Research jobs stay `"pending"` forever | Check server logs - the background task likely raised an exception (often a missing/invalid API key) |
 | Web search tool returns no results | DuckDuckGo occasionally rate-limits scraping; configure `SERPAPI_API_KEY` for a more reliable source |
-| `sqlite3.OperationalError: database is locked` | Multiple processes writing concurrently; the app enables WAL mode to minimize this, but avoid running multiple `uvicorn` workers against the same SQLite file in production — use PostgreSQL instead (see Deployment) |
+| `sqlite3.OperationalError: database is locked` | Multiple processes writing concurrently; the app enables WAL mode to minimize this, but avoid running multiple `uvicorn` workers against the same SQLite file in production - use PostgreSQL instead (see Deployment) |
 | Port 8000 already in use | `uvicorn main:app --reload --port 8001`, or stop the other process |
 | CORS errors calling the API from another origin | Add your origin to `CORS_ORIGINS` in `.env` |
 | Dark mode doesn't persist | Check that browser localStorage isn't blocked/cleared; theme is stored under the `ara-theme` key |
