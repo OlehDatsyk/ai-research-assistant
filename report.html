@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }} — Report</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="/static/js/theme.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+</head>
+<body data-report-id="{{ report_id }}">
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="mark">AI</span>
+      {{ app_name }}
+    </div>
+    <nav class="topbar__nav">
+      <a class="navlink" href="/">Workspace</a>
+      <a class="navlink" href="/dashboard">History &amp; Reports</a>
+      <a class="navlink" href="/docs" target="_blank" rel="noopener">API Docs</a>
+    </nav>
+    <div class="topbar__actions">
+      <button id="theme-toggle" class="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode"></button>
+    </div>
+  </header>
+
+  <main class="main-panel">
+    <div class="flex justify-between items-center">
+      <a href="/dashboard" class="btn btn-ghost btn-sm">← Back to reports</a>
+      <div class="flex gap-8">
+        <a class="btn btn-sm" id="export-md">Export .md</a>
+        <a class="btn btn-sm" id="export-txt">Export .txt</a>
+        <a class="btn btn-sm" id="export-json">Export .json</a>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <div id="report-meta" class="report-meta">Loading report…</div>
+      <div id="report-content" class="report-doc"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
