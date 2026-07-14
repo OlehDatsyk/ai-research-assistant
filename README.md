@@ -162,36 +162,36 @@ ai-research-assistant/
 ├── .gitignore
 ├── requirements.txt
 ├── .env.example
-├── main.py                    # FastAPI app entrypoint
-├── config.py                  # Pydantic settings (env vars)
-├── database.py                # SQLite connection + schema
-├── models.py                  # Internal dataclasses (DB rows)
-├── schemas.py                 # Pydantic API request/response models
+├── main.py # FastAPI app entrypoint
+├── config.py # Pydantic settings (env vars)
+├── database.py # SQLite connection + schema
+├── models.py # Internal dataclasses (DB rows)
+├── schemas.py # Pydantic API request/response models
 ├── routers/
-│   ├── research.py            # POST/GET /api/research
-│   ├── chat.py                # POST /api/chat, /api/chat/stream
-│   ├── reports.py             # GET /api/reports, export
-│   ├── memory.py              # Conversation history + search
-│   └── health.py              # GET /api/health
+│   ├── research.py # POST/GET /api/research
+│   ├── chat.py # POST /api/chat, /api/chat/stream
+│   ├── reports.py # GET /api/reports, export
+│   ├── memory.py # Conversation history + search
+│   └── health.py # GET /api/health
 ├── services/
-│   ├── research_service.py    # Orchestrates research jobs
-│   ├── agent.py                # LangChain agent + LangGraph workflow
-│   ├── memory.py                # SQLite-backed chat memory
-│   ├── toolbox.py               # 6 LangChain tools
-│   ├── prompt_templates.py      # All prompts
-│   └── report_generator.py      # Structured output -> Markdown
+│   ├── research_service.py # Orchestrates research jobs
+│   ├── agent.py # LangChain agent + LangGraph workflow
+│   ├── memory.py # SQLite-backed chat memory
+│   ├── toolbox.py # 6 LangChain tools
+│   ├── prompt_templates.py # All prompts
+│   └── report_generator.py # Structured output -> Markdown
 ├── templates/
-│   ├── index.html              # Chat + Research workspace
-│   ├── dashboard.html          # History & reports dashboard
-│   └── report.html             # Single report viewer/exporter
+│   ├── index.html # Chat + Research workspace
+│   ├── dashboard.html # History & reports dashboard
+│   └── report.html # Single report viewer/exporter
 ├── static/
-│   ├── css/style.css           # Design system (light/dark)
+│   ├── css/style.css # Design system (light/dark)
 │   └── js/
-│       ├── app.js               # Frontend application logic
-│       └── theme.js             # Dark mode toggle
-├── tests/                      # Pytest unit tests
+│       ├── app.js # Frontend application logic
+│       └── theme.js # Dark mode toggle
+├── tests/ # Pytest unit tests
 └── docs/
-    └── architecture.md         # Deep-dive architecture doc
+    └── architecture.md # Deep-dive architecture doc
 ```
 
 ---
