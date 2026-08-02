@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }} — Workspace</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="/static/js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="mark">AI</span>
+      {{ app_name }}
+    </div>
+    <nav class="topbar__nav">
+      <a class="navlink active" href="/">Workspace</a>
+      <a class="navlink" href="/dashboard">History &amp; Reports</a>
+      <a class="navlink" href="/docs" target="_blank" rel="noopener">API Docs</a>
+    </nav>
+    <div class="topbar__actions">
+      <button id="theme-toggle" class="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode"></button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <h3>Conversations</h3>
+      <div class="flex-col gap-8" id="conversation-list">
+        <div class="empty-state text-sm">Loading…</div>
+      </div>
+      <button class="btn btn-sm w-full mt-16" id="new-conversation-btn">+ New conversation</button>
+
+      <h3>Research Mode</h3>
+      <div class="card">
+        <label class="field-label" for="research-topic">Topic</label>
+        <textarea id="research-topic" placeholder="e.g. Impact of small modular reactors on grid decarbonization"></textarea>
+        <label class="field-label mt-16" for="research-depth">Depth</label>
+        <select id="research-depth">
+          <option value="quick">Quick (2 sub-questions)</option>
+          <option value="standard" selected>Standard (4 sub-questions)</option>
+          <option value="deep">Deep (6 sub-questions)</option>
+        </select>
+        <button class="btn btn-primary w-full mt-16" id="start-research-btn">Start research</button>
+      </div>
+
+      <div id="research-ledger-container" class="mt-16 hidden">
+        <h3>Agent Workflow</h3>
+        <div class="ledger" id="ledger">
+          <div class="ledger__step" data-step="planning">
+            <div class="ledger__label">Planning</div>
+            <div class="ledger__detail">Breaking topic into sub-questions</div>
+          </div>
+          <div class="ledger__step" data-step="tool_selection_and_execution">
+            <div class="ledger__label">Tool Selection &amp; Execution</div>
+            <div class="ledger__detail">Web search, Wikipedia, calculator…</div>
+          </div>
+          <div class="ledger__step" data-step="reasoning">
+            <div class="ledger__label">Reasoning</div>
+            <div class="ledger__detail">Synthesizing findings</div>
+          </div>
+          <div class="ledger__step" data-step="finalize">
+            <div class="ledger__label">Final Report</div>
+            <div class="ledger__detail" id="ledger-final-detail">Structured report generation</div>
+          </div>
+        </div>
+        <div id="research-status-badge" class="badge pending">pending</div>
+        <a id="research-report-link" class="btn btn-sm w-full mt-16 hidden" href="#">View report →</a>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <h1 class="section-title">Research Workspace</h1>
+      <p class="section-subtitle">
+        Chat with Aria for quick answers, or use Research Mode in the sidebar for a
+        full structured report with citations.
+      </p>
+
+      <div class="chat-log" id="chat-log">
+        <div class="empty-state" id="chat-empty-state">
+          <h4>Start a conversation</h4>
+          <p class="text-sm">Ask a question, or start a research job in the sidebar.</p>
+        </div>
+      </div>
+
+      <div class="chat-input-bar">
+        <div class="chat-input-row">
+          <textarea id="chat-input" placeholder="Ask Aria anything…" rows="1"></textarea>
+          <button class="btn btn-primary" id="send-btn">Send</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
