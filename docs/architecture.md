@@ -42,7 +42,7 @@ concerns only) and delegate all business logic to `services/`.
 
 ## 2. Chains
 
-A **chain** in LangChain is a composed sequence of steps — typically a
+A **chain** in LangChain is a composed sequence of steps - typically a
 prompt template piped into a chat model, optionally piped into an output
 parser. This repo uses the LangChain Expression Language (LCEL) `|`
 operator throughout, e.g. in `services/report_generator.py`:
@@ -65,8 +65,8 @@ Invoking the chain runs both steps as one unit. Chains are used for:
 ## 3. Memory
 
 Memory is how the assistant "remembers" earlier turns of a conversation.
-`services/memory.py` implements a custom `BaseChatMessageHistory` —
-`SQLiteChatMessageHistory` — backed by the `conversations` and `messages`
+`services/memory.py` implements a custom `BaseChatMessageHistory` -
+`SQLiteChatMessageHistory` - backed by the `conversations` and `messages`
 SQLite tables (see `database.py`). This is wired into the chat agent via
 LangChain's `RunnableWithMessageHistory`:
 
@@ -92,7 +92,7 @@ implements history browsing and full-text search).
 ## 4. Tools & Tool Calling
 
 A **tool** is a typed function the model can choose to call instead of
-answering directly — e.g. "search the web" or "evaluate this expression".
+answering directly - e.g. "search the web" or "evaluate this expression".
 Each tool in `services/toolbox.py` is defined as a `StructuredTool` with
 a Pydantic `args_schema`, which lets the LLM know exactly what arguments
 it must supply, and lets FastAPI/Pydantic validate them.
@@ -112,7 +112,7 @@ Six tools are implemented:
 tool schemas and the conversation so far, which tool(s) to invoke and
 with what arguments. LangChain's `create_tool_calling_agent()` builds an
 agent around this mechanism; `AgentExecutor` then runs the loop of
-"model proposes a tool call → tool executes → result fed back to model"
+"model proposes a tool call -> tool executes -> result fed back to model"
 until the model produces a final answer or `max_iterations` is reached.
 
 ---
@@ -123,16 +123,16 @@ An **agent** is an LLM used in a loop with access to tools, deciding at
 each step what to do next, rather than following a hardcoded script. This
 project uses two agent constructs:
 
-1. **Chat agent** (`get_chat_agent_with_memory`) — a general-purpose
+1. **Chat agent** (`get_chat_agent_with_memory`) - a general-purpose
    `AgentExecutor` used by `/api/chat`. Good for single-turn Q&A with
    opportunistic tool use.
 
-2. **Research workflow** (`build_research_graph`) — a **LangGraph**
+2. **Research workflow** (`build_research_graph`) - a **LangGraph**
    `StateGraph` implementing the explicit five-stage pipeline the product
    specifies:
 
    ```
-   User Question → Planning → Tool Selection → Tool Execution → Reasoning → Final Answer
+   User Question -> Planning -> Tool Selection -> Tool Execution -> Reasoning -> Final Answer
    ```
 
    Each stage is its own graph node in `services/agent.py`:
@@ -147,8 +147,8 @@ project uses two agent constructs:
    LangGraph was chosen over a plain chain for this workflow because it
    makes the multi-stage structure explicit and inspectable (each node
    has a name, the edges are declared, and the whole graph can be
-   visualized or extended — e.g. adding a conditional "needs more
-   research" loop back to Tool Execution — without restructuring the
+   visualized or extended - e.g. adding a conditional "needs more
+   research" loop back to Tool Execution - without restructuring the
    code).
 
 ---
@@ -172,7 +172,7 @@ scratchpad.
 
 ## 7. Structured Output
 
-For the final report, free-form text is insufficient — the UI needs
+For the final report, free-form text is insufficient - the UI needs
 discrete fields (executive summary, findings, pros, cons, etc.) it can
 render and export reliably. `services/report_generator.py` uses
 LangChain's `.with_structured_output(StructuredReport)`, which:
@@ -181,7 +181,7 @@ LangChain's `.with_structured_output(StructuredReport)`, which:
    JSON schema
 2. Instructs the model (via function calling / structured output mode)
    to return data conforming to that schema
-3. Parses the response directly into a `StructuredReport` instance —
+3. Parses the response directly into a `StructuredReport` instance -
    no manual JSON parsing or regex needed
 
 ```python

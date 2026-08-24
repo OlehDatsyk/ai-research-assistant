@@ -139,13 +139,13 @@ Browser (templates/ + static/js/app.js)
    ▼
 FastAPI routers (routers/*.py)
    │
-   ├── routers/chat.py     -> services/agent.py (chat agent + memory)
+   ├── routers/chat.py -> services/agent.py (chat agent + memory)
    ├── routers/research.py -> services/research_service.py
-   │                              -> services/agent.py (LangGraph)
-   │                              -> services/report_generator.py
-   ├── routers/reports.py  -> services/research_service.py
-   ├── routers/memory.py   -> services/memory.py
-   └── routers/health.py   -> config.py
+   │ -> services/agent.py (LangGraph)
+   │ -> services/report_generator.py
+   ├── routers/reports.py -> services/research_service.py
+   ├── routers/memory.py -> services/memory.py
+   └── routers/health.py -> config.py
    │
    ▼
 database.py (SQLite) <- models.py (row dataclasses)

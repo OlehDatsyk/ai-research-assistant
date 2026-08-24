@@ -39,11 +39,15 @@ def _extract_sources_from_notes(notes: List[Dict[str, Any]]) -> List[SourceSchem
             if url in seen:
                 continue
             seen.add(url)
-            sources.append(SourceSchema(title=url, url=url, snippet=note.get("sub_question")))
+            sources.append(
+                SourceSchema(title=url, url=url, snippet=note.get("sub_question"))
+            )
     return sources
 
 
-def generate_structured_report(topic: str, notes: List[Dict[str, Any]]) -> StructuredReport:
+def generate_structured_report(
+    topic: str, notes: List[Dict[str, Any]]
+) -> StructuredReport:
     """Call the LLM with structured output enabled to produce a
     `StructuredReport`."""
     llm = get_chat_model()
@@ -86,9 +90,11 @@ def render_markdown(topic: str, report: StructuredReport) -> str:
         lines = []
         for s in sources:
             if s.url:
-                lines.append(f"- [{s.title}]({s.url})" + (f" — {s.snippet}" if s.snippet else ""))
+                lines.append(
+                    f"- [{s.title}]({s.url})" + (f" - {s.snippet}" if s.snippet else "")
+                )
             else:
-                lines.append(f"- {s.title}" + (f" — {s.snippet}" if s.snippet else ""))
+                lines.append(f"- {s.title}" + (f" - {s.snippet}" if s.snippet else ""))
         return "\n".join(lines)
 
     md = f"""# Research Report: {topic}

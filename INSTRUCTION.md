@@ -170,7 +170,7 @@ Extensions add features to VS Code. Install these:
 
 ### Opening the project folder in VS Code
 
-1. In VS Code, go to **File -> Open Folder…**
+1. In VS Code, go to **File -> Open Folder...**
 2. Select the `ai-research-assistant` folder (the one containing
    `main.py`).
 3. VS Code will open with the file tree visible on the left.
