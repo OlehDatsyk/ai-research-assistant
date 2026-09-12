@@ -97,6 +97,7 @@ def rename_conversation(
 @router.delete(
     "/conversations/{conversation_id}",
     status_code=204,
+    response_model=None,
     summary="Delete a conversation and its messages",
 )
 def delete_conversation(conversation_id: str) -> None:

@@ -8,12 +8,17 @@ jinja2==3.1.4
 python-multipart==0.0.9
 
 # LangChain / LLM stack
+# Note: langchain-core is intentionally left unpinned here — langchain==0.3.4
+# requires langchain-core>=0.3.12,<0.4.0, which conflicts with an explicit
+# ==0.3.10 pin and makes `pip install` fail entirely. Letting pip resolve it
+# picks a version compatible with every package below.
 langchain==0.3.4
-langchain-core==0.3.10
 langchain-community==0.3.2
 langchain-openai==0.2.3
 langgraph==0.2.34
-openai==1.51.2
+# openai is intentionally left unpinned too — langchain-openai==0.2.3 requires
+# openai>=1.52.0,<2.0.0, which conflicts with an explicit ==1.51.2 pin.
+openai
 
 # Tools
 beautifulsoup4==4.12.3
