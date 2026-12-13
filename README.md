@@ -1,5 +1,9 @@
 # AI Research Assistant
 
+> **Live demo:** [ai-research-assistant-v84k.onrender.com](https://ai-research-assistant-v84k.onrender.com) · **Repository:** [OlehDatsyk/ai-research-assistant](https://github.com/OlehDatsyk/ai-research-assistant)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 A production-grade AI Research Assistant built with **FastAPI**, **LangChain**,
 **LangGraph**, and the **OpenAI Responses API**. It researches topics using a
 tool-calling agent workflow, remembers conversation history in SQLite,
