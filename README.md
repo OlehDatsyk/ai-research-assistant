@@ -35,12 +35,13 @@ User Question -> Planning -> Tool Selection -> Tool Execution -> Reasoning -> Fi
 9. [API Keys](#api-keys)
 10. [Running FastAPI](#running-fastapi)
 11. [Swagger / API Docs](#swagger--api-docs)
-12. [Example Workflows](#example-workflows)
-13. [Example Reports](#example-reports)
-14. [Troubleshooting](#troubleshooting)
-15. [Deployment](#deployment)
-16. [Future Improvements](#future-improvements)
-17. [License](#license)
+12. [Running Tests](#running-tests)
+13. [Example Workflows](#example-workflows)
+14. [Example Reports](#example-reports)
+15. [Troubleshooting](#troubleshooting)
+16. [Deployment](#deployment)
+17. [Future Improvements](#future-improvements)
+18. [License](#license)
 
 ---
 
@@ -379,6 +380,19 @@ click **Try it out**, fill in a JSON body, and execute requests directly
 from the browser - useful for testing the agent workflow without
 building UI first. A machine-readable OpenAPI schema is also available
 at `/openapi.json`, and a static-friendly reference UI at `/redoc`.
+
+---
+
+## Running Tests
+
+```bash
+pip install -r requirements.txt
+python -m pytest
+```
+
+The 13 tests use a temporary SQLite database and a placeholder OpenAI
+key and make no network calls, so they run offline. GitHub Actions runs
+them on every push to `main` and every pull request.
 
 ---
 
