@@ -87,22 +87,23 @@ def on_startup() -> None:
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def index(request: Request):
     return templates.TemplateResponse(
-        "index.html", {"request": request, "app_name": settings.app_name}
+        request, "index.html", {"app_name": settings.app_name}
     )
 
 
 @app.get("/dashboard", response_class=HTMLResponse, include_in_schema=False)
 def dashboard(request: Request):
     return templates.TemplateResponse(
-        "dashboard.html", {"request": request, "app_name": settings.app_name}
+        request, "dashboard.html", {"app_name": settings.app_name}
     )
 
 
 @app.get("/reports/{report_id}", response_class=HTMLResponse, include_in_schema=False)
 def report_view(request: Request, report_id: str):
     return templates.TemplateResponse(
+        request,
         "report.html",
-        {"request": request, "app_name": settings.app_name, "report_id": report_id},
+        {"app_name": settings.app_name, "report_id": report_id},
     )
 
 
