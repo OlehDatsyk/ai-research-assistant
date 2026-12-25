@@ -14,7 +14,7 @@ import json
 import sqlite3
 import uuid
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 
@@ -23,7 +23,8 @@ def new_id() -> str:
 
 
 def utcnow_iso() -> str:
-    return datetime.utcnow().isoformat()
+    # Naive UTC ISO string, as before (datetime.utcnow() is deprecated).
+    return datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
 
 
 @dataclass
