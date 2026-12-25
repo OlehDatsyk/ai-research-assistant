@@ -17,6 +17,7 @@ Swagger UI is available at /docs, ReDoc at /redoc.
 from __future__ import annotations
 
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -36,7 +37,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger("ai_research_assistant")
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    on_startup()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title=settings.app_name,
     description=(
         "A professional AI Research Assistant built with FastAPI, LangChain, "
@@ -69,7 +78,6 @@ app.include_router(reports.router)
 app.include_router(memory.router)
 
 
-@app.on_event("startup")
 def on_startup() -> None:
     logger.info("Starting %s (env=%s)", settings.app_name, settings.app_env)
     init_db()
